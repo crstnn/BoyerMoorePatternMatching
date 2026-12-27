@@ -92,6 +92,8 @@ def exact_match_bm(txt: str, pat: str):
                 break
             idx_pat -= 1
 
+        if n_bc_shift > n_gs_shift:  # characters to skip are only known for the good suffix shift
+            stop_suf_repeat = start_suf_repeat = None
         main_idx += max(n_gs_shift, n_bc_shift)
 
     return s_string_matches
